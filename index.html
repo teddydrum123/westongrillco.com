@@ -124,6 +124,11 @@ nav { background: var(--navy); padding: 0 32px; display: flex; align-items: cent
 .slot-time-lbl { font-size: 12px; color: var(--text-soft); display: block; margin-top: 3px; }
 .slot-btn.selected .slot-time-lbl { color: rgba(255,255,255,0.6); }
 .no-slots-notice { background: var(--cream-dark); padding: 22px 20px; font-size: 14px; color: var(--text-soft); text-align: center; }
+.waitlist-box { background: var(--white); border-left: 4px solid var(--orange); padding: 22px 20px; margin-bottom: 20px; }
+.waitlist-box h4 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 1px; color: var(--navy); margin-bottom: 8px; }
+.waitlist-box p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+.form-group select, .form-group textarea { width: 100%; padding: 12px 16px; border: 2px solid var(--cream-dark); border-radius: 0; font-family: 'Lato', sans-serif; font-size: 15px; color: var(--text); background: var(--white); outline: none; }
+.form-group select:focus, .form-group textarea:focus { border-color: var(--navy); }
 .slots-loading { padding: 22px 20px; font-size: 14px; color: var(--text-soft); text-align: center; }
 
 .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
@@ -388,10 +393,11 @@ footer { background: var(--navy); padding: 40px 32px; }
           </div>
         </div>
         <div>
-          <div class="form-group">
+          <div class="form-group" id="slot-section">
             <label>Pick an available slot</label>
             <div id="slot-picker"><div class="slots-loading">Loading available slots...</div></div>
           </div>
+          <div id="booking-form">
           <div class="form-group"><label>Your name</label><input type="text" id="f-name" placeholder="Jane Smith" /></div>
           <div class="form-group"><label>Phone number</label><input type="tel" id="f-phone" placeholder="(203) 555-0123" /></div>
           <div class="form-group"><label>Email</label><input type="email" id="f-email" placeholder="jane@email.com" /></div>
@@ -399,6 +405,28 @@ footer { background: var(--navy); padding: 40px 32px; }
           <button class="btn-primary" onclick="submitBooking()" style="width:100%">Request appointment</button>
           <div class="success-msg" id="success-banner">Booking submitted! We'll call or text to confirm your slot. Payment via Venmo @Aimee-Drummey once confirmed.</div>
           <div class="error-msg" id="book-error">Something went wrong — please try again or call us at (203) 313-7538.</div>
+          </div>
+          <!-- WAITLIST (shown when there are no future open slots) -->
+          <div id="waitlist-form" style="display:none">
+            <div class="waitlist-box">
+              <h4>We're off for the season</h4>
+              <p>No open slots right now. Join the list and we'll reach out as soon as new dates open up, or ask for a spring cleaning and we'll get you on the schedule first.</p>
+            </div>
+            <div class="form-group"><label>What do you want?</label>
+              <select id="w-type">
+                <option value="Spring cleaning request">Book me a spring cleaning</option>
+                <option value="Waitlist">Tell me when new slots open</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Your name</label><input type="text" id="w-name" placeholder="Jane Smith" /></div>
+            <div class="form-group"><label>Phone number</label><input type="tel" id="w-phone" placeholder="(203) 555-0123" /></div>
+            <div class="form-group"><label>Email</label><input type="email" id="w-email" placeholder="jane@email.com" /></div>
+            <div class="form-group"><label>Address</label><input type="text" id="w-addr" placeholder="123 Main St, Weston, CT" /></div>
+            <div class="form-group"><label>Grill type or notes (optional)</label><textarea id="w-notes" rows="3" placeholder="Weber gas grill, best to come after work, etc."></textarea></div>
+            <button class="btn-primary" id="w-submit" onclick="submitWaitlist()" style="width:100%">Join the list</button>
+            <div class="success-msg" id="w-success">You're on the list! We'll call, text or email you when spring dates open.</div>
+            <div class="error-msg" id="w-error">Something went wrong. Please try again or call us at (203) 313-7538.</div>
+          </div>
           <p style="margin-top:16px;font-size:13px;color:var(--text-soft)">Questions? Call or text <a href="tel:2033137538" style="color:var(--navy);font-weight:700">(203) 313-7538</a> or email <a href="mailto:westongrillcompany@gmail.com" style="color:var(--navy);font-weight:700">westongrillcompany@gmail.com</a></p>
         </div>
       </div>
@@ -588,7 +616,7 @@ async function renderSlotPicker() {
   var res = await sb.from('slots').select('*').eq('booked', false).order('date').order('time');
   if (res.error || !res.data.length) {
     selectedSlotId = null;
-    el.innerHTML = '<div class="no-slots-notice">No open slots right now — check back soon or <a href="#" onclick="goPage(\'contact\');return false;" style="color:var(--navy);font-weight:700">contact us</a> directly.</div>';
+    showWaitlist(el);
     return;
   }
   
@@ -601,10 +629,13 @@ async function renderSlotPicker() {
   
   if (!futureSlots.length) {
     selectedSlotId = null;
-    el.innerHTML = '<div class="no-slots-notice">No open slots right now — check back soon or <a href="#" onclick="goPage(\'contact\');return false;" style="color:var(--navy);font-weight:700">contact us</a> directly.</div>';
+    showWaitlist(el);
     return;
   }
   
+  document.getElementById('slot-section').style.display = '';
+  document.getElementById('booking-form').style.display = '';
+  document.getElementById('waitlist-form').style.display = 'none';
   el.innerHTML = '<div class="slot-grid">' + futureSlots.map(function(s){
     var sel = (selectedSlotId === s.id);
     return '<button class="slot-btn'+(sel?' selected':'')+'" onclick="selectSlot('+s.id+')">'
@@ -612,6 +643,45 @@ async function renderSlotPicker() {
       +'<span class="slot-time-lbl">'+fmtTime(s.time)+'</span>'
       +'</button>';
   }).join('') + '</div>';
+}
+
+function showWaitlist(el) {
+  el.innerHTML = '';
+  document.getElementById('slot-section').style.display = 'none';
+  document.getElementById('booking-form').style.display = 'none';
+  document.getElementById('waitlist-form').style.display = '';
+}
+
+// ── WAITLIST / SPRING REQUEST (public) ───────────────
+// Sent through the same Formspree form as bookings, so it lands in the same inbox.
+async function submitWaitlist() {
+  var type  = document.getElementById('w-type').value;
+  var name  = document.getElementById('w-name').value.trim();
+  var phone = document.getElementById('w-phone').value.trim();
+  var email = document.getElementById('w-email').value.trim();
+  var addr  = document.getElementById('w-addr').value.trim();
+  var notes = document.getElementById('w-notes').value.trim();
+  if (!name || (!phone && !email)) { alert('Please add your name and a phone number or email.'); return; }
+  var btn = document.getElementById('w-submit');
+  var ok = document.getElementById('w-success'), err = document.getElementById('w-error');
+  ok.style.display = 'none'; err.style.display = 'none';
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var payload = { request: type, name: name, phone: phone, email: email, address: addr, notes: notes,
+                  _subject: type + ' - ' + name };
+  if (email) payload._replyto = email;
+  try {
+    var r = await fetch('https://formspree.io/f/xeeprljo', {
+      method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    if (!r.ok) throw new Error('Formspree ' + r.status);
+    ['w-name','w-phone','w-email','w-addr','w-notes'].forEach(function(id){ document.getElementById(id).value=''; });
+    ok.style.display = 'block';
+    if (typeof gtag === 'function') gtag('event', 'waitlist_signup', { request_type: type });
+  } catch (e) {
+    err.style.display = 'block';
+  }
+  btn.disabled = false; btn.textContent = 'Join the list';
 }
 
 function selectSlot(id) { selectedSlotId = id; renderSlotPicker(); }
