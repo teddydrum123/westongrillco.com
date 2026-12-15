@@ -525,6 +525,7 @@ footer { background: var(--navy); padding: 40px 32px; }
 var SUPABASE_URL = 'https://jpndxpixbfdkikkleutk.supabase.co';
 var SUPABASE_KEY = 'sb_publishable_XAun4SVGnYueef3liZhpRg__y6MK44b';
 var sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+var allPublicSlots = [];
 
 var currentFilter = 'all';
 var selectedSlotId = null;
@@ -594,6 +595,7 @@ async function renderSlotPicker() {
   
   // Filter out past slots
   var now = new Date();
+  allPublicSlots = res.data;
   var futureSlots = res.data.filter(function(s){
     var slotDateTime = new Date(s.date + 'T' + s.time);
     return slotDateTime > now;
@@ -625,31 +627,23 @@ async function submitBooking() {
   var addr  = document.getElementById('f-addr').value.trim();
   if (!name||!phone||!email||!addr) { alert('Please fill in all fields.'); return; }
 
-  // Check slot still open
-  var slotRes = await sb.from('slots').select('*').eq('id', selectedSlotId).single();
-  if (slotRes.error || slotRes.data.booked) {
-    alert('That slot was just taken. Please pick another.');
-    selectedSlotId = null; renderSlotPicker(); return;
-  }
-  var slot = slotRes.data;
-  var label = fmtSlot(slot);
-
-  // Mark slot booked
-  await sb.from('slots').update({ booked: true }).eq('id', slot.id);
-
-  // Insert booking
-  var bRes = await sb.from('bookings').insert([{
-    id: Date.now(), name: name, phone: phone, email: email, addr: addr,
-    slot_id: slot.id, slot_label: label,
-    date: slot.date, time: slot.time, status: 'upcoming'
-  }]);
+  // Book the slot in one step (the database checks it's still open)
+  var picked = allPublicSlots.find(function(x){ return x.id === selectedSlotId; });
+  var label = picked ? fmtSlot(picked) : '';
+  var bRes = await sb.rpc('book_slot', {
+    p_slot_id: selectedSlotId, p_name: name, p_phone: phone,
+    p_email: email, p_addr: addr, p_slot_label: label
+  });
 
   if (bRes.error) {
+    if (String(bRes.error.message).indexOf('slot_taken') !== -1) {
+      alert('That slot was just taken. Please pick another.');
+      selectedSlotId = null; renderSlotPicker(); return;
+    }
     document.getElementById('book-error').style.display = 'block';
-    // Undo slot mark
-    await sb.from('slots').update({ booked: false }).eq('id', slot.id);
     return;
   }
+  if (!label) label = fmtSlot(bRes.data);
 
   // Formspree notification
   fetch('https://formspree.io/f/xeeprljo', {
