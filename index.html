@@ -12,7 +12,7 @@
   gtag('js', new Date());
   gtag('config', 'G-1SRHG8T5TH');
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@300;400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -221,112 +221,185 @@ footer { background: var(--navy); padding: 40px 32px; }
   .login-wrap { margin: 40px auto; padding: 0 20px; }
   nav { padding: 0 20px; }
 }
+
+/* ── REDESIGN (public pages) ─────────────────────── */
+.w-wrap { max-width: 1040px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
+.w-page, .w-nav { font-family: 'Source Sans 3', 'Lato', sans-serif; font-size: 18px; line-height: 1.55; color: #1f2a24; }
+.w-page a { color: var(--navy); }
+.w-nav { background: var(--navy); border-bottom: 3px solid var(--orange); position: sticky; top: 0; z-index: 100; }
+.w-nav-in { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+.w-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; color: #fff; text-decoration: none; }
+.w-logo span { color: #74c69d; }
+.w-links { display: flex; gap: 26px; align-items: center; font-size: 16px; font-weight: 600; }
+.w-links a { color: #dbe3ee; text-decoration: none; }
+.w-links a:hover { color: #fff; }
+.w-links a.w-btn { color: #fff; }
+.w-btn { display: inline-block; background: var(--orange); color: #fff !important; text-decoration: none; font-weight: 700; padding: 9px 18px; border-radius: 4px; border: 0; font-family: inherit; font-size: 16px; cursor: pointer; }
+.w-btn:hover { background: var(--orange-dark); }
+.w-btn:disabled { opacity: 0.6; cursor: default; }
+.w-btn-lg { padding: 14px 26px; min-height: 52px; }
+.w-full { width: 100%; }
+.w-btn-out { display: flex; align-items: center; justify-content: center; border: 1px solid var(--navy); border-radius: 4px; font-weight: 700; text-decoration: none; color: var(--navy) !important; }
+.w-dark { background: var(--navy); color: #dbe3ee; }
+.w-dark a { color: #fff; }
+.w-white { background: #fff; }
+.w-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 48px; align-items: start; }
+.w-hero { padding-top: 56px; padding-bottom: 64px; align-items: center; }
+.w-hero p { margin-bottom: 16px; }
+.w-h1 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 80px; line-height: 0.95; letter-spacing: 1px; color: #fff; margin-bottom: 22px; }
+.w-h1 span { color: #74c69d; }
+.w-cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 28px; }
+.w-cta a:not(.w-btn) { font-weight: 700; }
+.w-hero-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block; background: #26385a; }
+.w-sec { padding-top: 56px; padding-bottom: 56px; }
+.w-h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: 0.5px; color: var(--navy); margin-bottom: 14px; }
+.w-sub { color: #4a5750; margin-bottom: 24px; }
+.w-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.w-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block; }
+.w-price { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid #d8cfbd; padding: 12px 0; }
+.w-price strong { font-family: 'Bebas Neue', sans-serif; font-size: 30px; font-weight: 400; line-height: 1; color: var(--navy); }
+.w-field { display: flex; flex-direction: column; gap: 4px; font-weight: 700; margin-bottom: 14px; }
+.w-field em { font-style: normal; font-weight: 400; color: #4a5750; }
+.w-label { font-weight: 700; margin-bottom: 4px; }
+.w-field input, .w-field textarea { font: inherit; font-size: 16px; font-weight: 400; min-height: 46px; border: 1px solid #c9c1ad; border-radius: 4px; padding: 0 12px; background: #fff; color: #1f2a24; }
+.w-field textarea { padding: 10px 12px; }
+.w-field input:focus, .w-field textarea:focus { outline: 2px solid var(--navy); outline-offset: 0; }
+.w-note { background: var(--cream); border-radius: 6px; padding: 18px 20px; margin-bottom: 18px; }
+.w-note p { margin-top: 4px; color: #4a5750; }
+.w-page .slot-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.w-page .slot-btn { border: 1px solid #c9c1ad; border-radius: 4px; min-height: 52px; font-family: inherit; color: #1f2a24; }
+.w-page .slot-btn.selected { background: var(--navy); border-color: var(--navy); color: #fff; }
+.w-page .slots-loading, .w-page .no-slots-notice { border-radius: 4px; }
+.w-foot { background: var(--navy); color: #dbe3ee; font-size: 16px; padding: 28px 0 100px; }
+.w-foot-in { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; }
+.w-foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.w-foot a { color: #dbe3ee; }
+.w-sticky { display: none; }
+@media (min-width: 701px) { .w-foot { padding-bottom: 28px; } }
+@media (max-width: 700px) {
+  .w-sec { padding-top: 44px; padding-bottom: 44px; }
+  .w-wrap { padding-left: 18px; padding-right: 18px; }
+  .w-links { display: none; }
+  .w-h1 { font-size: 56px; }
+  .w-sticky { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; padding: 10px 12px; background: #fff; border-top: 1px solid #e2dccd; }
+  .w-sticky a { flex: 1; min-height: 46px; display: flex; align-items: center; justify-content: center; }
+  .w-sticky .w-btn { flex: 2; }
+}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="logo" onclick="goPage('home')">Weston <em>Grill</em> Co</div>
-  <div class="nav-links">
-    <a onclick="goPage('home')" id="nav-home" class="active">Home</a>
-    <a onclick="goPage('book')" id="nav-book">Book</a>
-    <a onclick="goPage('contact')" id="nav-contact">Contact</a>
+<header class="w-nav">
+  <div class="w-wrap w-nav-in">
+    <a href="#top" class="w-logo" onclick="goPage('home')">Weston <span>Grill</span> Co</a>
+    <nav class="w-links" aria-label="Main">
+      <a href="#work" onclick="goPage('home')">Our work</a>
+      <a href="#prices" onclick="goPage('home')">Prices</a>
+      <a href="sms:2033137538">Text (203) 313-7538</a>
+      <a href="#book" class="w-btn" onclick="goPage('home')">Book a cleaning</a>
+    </nav>
   </div>
-  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
-</nav>
-<div class="mobile-menu" id="mobile-menu">
-  <a onclick="goPage('home');toggleMenu()">Home</a>
-  <a onclick="goPage('book');toggleMenu()">Book</a>
-  <a onclick="goPage('contact');toggleMenu()">Contact</a>
-</div>
+</header>
 
 <!-- HOME -->
-<div id="page-home" class="page active">
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="hero-tag">Weston, CT · Est. 2024</div>
-      <h1>Professional<br>Grill Cleaning<br><span>Done Right</span></h1>
-      <p style="font-size:17px;color:rgba(255,255,255,0.9);max-width:600px;margin-bottom:36px;font-weight:700;line-height:1.7">We come to you. We do the dirty work. You fire up a spotless grill.</p>
-      <div class="hero-btns">
-        <button class="btn-primary" onclick="goPage('book')">Make an appointment</button>
-        <button class="btn-secondary" onclick="goPage('contact')">Get in touch</button>
+<div id="page-home" class="page active w-page">
+  <section id="top" class="w-dark">
+    <div class="w-wrap w-two w-hero">
+      <div>
+        <h1 class="w-h1">We clean grills<br><span>in Weston.</span></h1>
+        <p>Weston Grill Co is a local grill cleaning service run by Teddy and Wyatt, friends since 5th grade. Since summer 2025 we've been restoring grills across Weston to like-new condition.</p>
+        <p>We come to your home, take the grill apart, and clean every part by hand. You don't need to be there. Most grills are $120.</p>
+        <div class="w-cta">
+          <a href="#book" class="w-btn w-btn-lg">Book a cleaning</a>
+          <span>or text <a href="sms:2033137538">(203) 313-7538</a></span>
+        </div>
       </div>
+      <img class="w-hero-img" src="https://i.imgur.com/l6ZZCO4.jpeg" alt="A grill before and after a Weston Grill Co cleaning" />
     </div>
-  </div>
+  </section>
 
-  <div style="background:var(--cream)">
-    <div class="section">
-      <div class="section-tag">What we do</div>
-      <h2>Full Grill Cleaning,<br>Start to Finish</h2>
-      <div class="service-grid">
-        <div class="service-card"><div class="service-num">01</div><h3>Our Word Is Our Bond</h3><p>Call us for a quote. The price we say is the price you pay.</p></div>
-        <div class="service-card"><div class="service-num">02</div><h3>We Come To You</h3><p>Just leave the grill out. We'll do the rest.</p></div>
-        <div class="service-card"><div class="service-num">03</div><h3>Deep Clean</h3><p>Grates, burners, drip trays — fully degreased and scrubbed down to bare metal. We leave EVERYTHING clean.</p></div>
+  <section id="work" class="w-white">
+    <div class="w-wrap w-sec">
+      <h2 class="w-h2">Recent work</h2>
+      <p class="w-sub">Grills we've cleaned around Weston. See more on <a href="https://instagram.com/westongrillco" target="_blank" rel="noopener">Instagram</a>.</p>
+      <div class="w-photos">
+        <img src="https://i.imgur.com/l6ZZCO4.jpeg" alt="Grill before and after cleaning" loading="lazy" />
+        <img src="https://i.imgur.com/4ZudRr3.jpeg" alt="Grill before and after cleaning" loading="lazy" />
       </div>
     </div>
-  </div>
-  <div style="background:var(--cream)">
-    <div class="section">
-      <div class="section-tag">Pricing</div>
-      <h2>Simple, Size-Based Pricing</h2>
-      <div class="pricing-grid">
-        <div class="pricing-item featured">
-          <div class="pricing-badge">Standard</div>
-          <div class="pricing-amt">$120</div>
-          <div class="pricing-desc">Most gas &amp; charcoal grills</div>
-        </div>
-        <div class="pricing-item featured">
-          <div class="pricing-badge">Specialty</div>
-          <div class="pricing-amt">$160+</div>
-          <div class="pricing-desc">Smokers, built-ins &amp; large grills<br>— send us a pic to get a quote</div>
-        </div>
+  </section>
+
+  <section id="prices">
+    <div class="w-wrap w-sec w-two">
+      <div>
+        <h2 class="w-h2">Prices</h2>
+        <div class="w-price"><span>Most gas and charcoal grills</span><strong>$120</strong></div>
+        <div class="w-price"><span>Smokers, built-ins and large grills</span><strong>$160+</strong></div>
+        <p class="w-sub" style="margin-top:16px">Not sure which applies to your grill? <a href="sms:2033137538">Text us a photo</a> for a quote. The price we quote is the price you pay. Payment is by Venmo.</p>
       </div>
-      <div style="margin-top:16px;text-align:center">
-        <p style="font-size:14px;color:var(--text-soft);margin-bottom:20px">Payment via Venmo <a href="https://venmo.com/Aimee-Drummey" target="_blank" style="color:var(--navy);font-weight:700">@Aimee-Drummey</a></p>
-        <button class="btn-primary" onclick="goPage('book')">Make an appointment</button>
+      <div>
+        <h2 class="w-h2">What we clean</h2>
+        <p>Every cleaning covers the grates, burners, flavorizer bars, firebox, drip tray and grease cup, plus a wipe-down of the exterior. We take the grill apart, clean each part down to bare metal, and put it back together.</p>
       </div>
     </div>
-  </div>
-  <div style="background:var(--cream-dark)">
-    <div class="section">
-      <div class="section-tag">Fresh Off the Grill</div>
-      <h2>Our Work</h2>
-      <div class="photo-grid">
-        <img src="https://i.imgur.com/l6ZZCO4.jpeg" alt="Grill cleaning before and after" />
-        <img src="https://i.imgur.com/4ZudRr3.jpeg" alt="Grill cleaning before and after" />
+  </section>
+
+  <section id="book" class="w-white">
+    <div class="w-wrap w-sec w-two">
+      <div>
+        <h2 class="w-h2">Book a cleaning</h2>
+        <p>Choose an open time and we'll text you to confirm.</p>
+        <p class="w-sub">Questions? Text us at <a href="sms:2033137538">(203) 313-7538</a>.</p>
       </div>
-    </div>
-  </div>
-  <div style="background:var(--navy)">
-    <div class="section">
-      <div class="about-layout">
-        <div class="about-visual">
-          <div class="about-names">Teddy<br><span>&</span><br>Wyatt</div>
-          <div class="about-since">Friends since 5th grade</div>
+      <div>
+        <div id="slot-section" class="w-field">
+          <span class="w-label">Open times</span>
+          <div id="slot-picker"><div class="slots-loading">Loading open times...</div></div>
         </div>
-        <div class="about-text">
-          <div class="section-tag" style="color:var(--orange)">About Us</div>
-          <h2 style="color:var(--white)">Two Guys Who Love a Clean Grill</h2>
-          <p>We've been friends since 5th grade. Last summer we started cleaning grills together, had a blast doing it, and haven't stopped since. Book us and we promise you'll get the cleanest grill on the block.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap">
-            <button class="btn-primary" onclick="goPage('contact')">Say hello</button>
-            <a class="btn-secondary" href="https://instagram.com/westongrillco" target="_blank">Instagram</a>
+        <div id="booking-form">
+          <label class="w-field"><span>Name</span><input type="text" id="f-name" autocomplete="name" /></label>
+          <label class="w-field"><span>Phone</span><input type="tel" id="f-phone" autocomplete="tel" /></label>
+          <label class="w-field"><span>Address</span><input type="text" id="f-addr" autocomplete="street-address" /></label>
+          <label class="w-field"><span>Email</span><input type="email" id="f-email" autocomplete="email" /></label>
+          <label class="w-field"><span>Grill type <em>(optional)</em></span><input type="text" id="f-grill" placeholder="e.g. Weber gas grill" /></label>
+          <button class="w-btn w-btn-lg w-full" id="f-submit" onclick="submitBooking()">Request appointment</button>
+          <div class="success-msg" id="success-banner">Request sent. We'll text you to confirm your time.</div>
+          <div class="error-msg" id="book-error">Something went wrong. Please try again or text us at (203) 313-7538.</div>
+        </div>
+        <!-- WAITLIST (shown when there are no open times) -->
+        <div id="waitlist-form" style="display:none">
+          <div class="w-note">
+            <strong>We're off for the season.</strong>
+            <p>New times open in the spring. Leave your info and we'll text you as soon as they do.</p>
           </div>
+          <label class="w-field"><span>Name</span><input type="text" id="w-name" autocomplete="name" /></label>
+          <label class="w-field"><span>Phone</span><input type="tel" id="w-phone" autocomplete="tel" /></label>
+          <label class="w-field"><span>Address <em>(optional)</em></span><input type="text" id="w-addr" autocomplete="street-address" /></label>
+          <label class="w-field"><span>Grill type or notes <em>(optional)</em></span><textarea id="w-notes" rows="2"></textarea></label>
+          <button class="w-btn w-btn-lg w-full" id="w-submit" onclick="submitWaitlist()">Join the spring list</button>
+          <div class="success-msg" id="w-success">You're on the list. We'll text you when spring times open.</div>
+          <div class="error-msg" id="w-error">Something went wrong. Please try again or text us at (203) 313-7538.</div>
         </div>
       </div>
     </div>
-  </div>
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-logo">Weston <em>Grill</em> Co</div>
-      <div class="footer-links">
-        <a href="tel:2033137538">(203) 313-7538</a>
-        <a href="https://instagram.com/westongrillco" target="_blank">Instagram</a>
-        <button class="team-login" onclick="goPage('privacy')">Privacy</button>
-        <button class="team-login" onclick="goPage('login')">Team login</button>
-      </div>
+  </section>
+
+  <footer class="w-foot">
+    <div class="w-wrap w-foot-in">
+      <span>Weston Grill Co · Teddy and Wyatt · Weston, CT</span>
+      <span class="w-foot-links">
+        <a href="sms:2033137538">Text (203) 313-7538</a>
+        <a href="https://instagram.com/westongrillco" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" onclick="goPage('privacy');return false;">Privacy</a>
+        <a href="#" onclick="openTracker();return false;">Team login</a>
+      </span>
     </div>
   </footer>
+
+  <div class="w-sticky">
+    <a href="sms:2033137538" class="w-btn-out">Text us</a>
+    <a href="#book" class="w-btn">Book a cleaning</a>
+  </div>
 </div>
 
 <!-- PRIVACY -->
@@ -361,90 +434,7 @@ footer { background: var(--navy); padding: 40px 32px; }
   <footer>
     <div class="footer-inner">
       <div class="footer-logo">Weston <em>Grill</em> Co</div>
-      <div class="footer-links"><a href="tel:2033137538">(203) 313-7538</a></div>
-    </div>
-  </footer>
-</div>
-
-<!-- BOOK -->
-<div id="page-book" class="page">
-  <div class="page-header">
-    <div class="page-header-inner">
-      <div class="hero-tag">Make an Appointment</div>
-      <h1>Schedule Your Grill Clean</h1>
-    </div>
-  </div>
-  <div style="background:var(--cream)">
-    <div class="section">
-      <div class="book-layout">
-        <div class="book-info">
-          <h3>Pricing</h3>
-          <ul class="price-list">
-            <li><span>Standard grill</span><span>$120</span></li>
-            <li><span>Specialty (smoker, built-in, large)</span><span>Send a pic to get a quote</span></li>
-          </ul>
-          <div style="padding:20px;background:var(--white);border-left:4px solid var(--orange)">
-            <p style="font-size:14px;color:var(--text-mid);line-height:1.6">Payment via Venmo to <strong>@Aimee-Drummey</strong> once your appointment is confirmed.</p>
-          </div>
-        </div>
-        <div>
-          <div class="form-group">
-            <label>Pick an available slot</label>
-            <div id="slot-picker"><div class="slots-loading">Loading available slots...</div></div>
-          </div>
-          <div class="form-group"><label>Your name</label><input type="text" id="f-name" placeholder="Jane Smith" /></div>
-          <div class="form-group"><label>Phone number</label><input type="tel" id="f-phone" placeholder="(203) 555-0123" /></div>
-          <div class="form-group"><label>Email</label><input type="email" id="f-email" placeholder="jane@email.com" /></div>
-          <div class="form-group"><label>Address</label><input type="text" id="f-addr" placeholder="123 Main St, Weston, CT" /></div>
-          <button class="btn-primary" onclick="submitBooking()" style="width:100%">Request appointment</button>
-          <div class="success-msg" id="success-banner">Booking submitted! We'll call or text to confirm your slot. Payment via Venmo @Aimee-Drummey once confirmed.</div>
-          <div class="error-msg" id="book-error">Something went wrong — please try again or call us at (203) 313-7538.</div>
-          <p style="margin-top:16px;font-size:13px;color:var(--text-soft)">Questions? Call or text <a href="tel:2033137538" style="color:var(--navy);font-weight:700">(203) 313-7538</a> or email <a href="mailto:westongrillcompany@gmail.com" style="color:var(--navy);font-weight:700">westongrillcompany@gmail.com</a></p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-logo">Weston <em>Grill</em> Co</div>
-      <div class="footer-links"><a href="tel:2033137538">(203) 313-7538</a></div>
-    </div>
-  </footer>
-</div>
-
-<!-- CONTACT -->
-<div id="page-contact" class="page">
-  <div class="page-header">
-    <div class="page-header-inner">
-      <div class="hero-tag">Contact</div>
-      <h1>Get In Touch</h1>
-    </div>
-  </div>
-  <div style="background:var(--cream)">
-    <div class="section">
-      <div class="contact-layout">
-        <div class="contact-info">
-          <div class="contact-item"><h4>Phone / Text</h4><a href="tel:2033137538">(203) 313-7538</a><div class="sub">Call or text anytime</div></div>
-          <div class="contact-item"><h4>Email</h4><a href="mailto:westongrillcompany@gmail.com">westongrillcompany@gmail.com</a></div>
-          <div class="contact-item"><h4>Venmo</h4><a href="https://venmo.com/Aimee-Drummey" target="_blank">@Aimee-Drummey</a></div>
-          <div class="contact-item"><h4>Instagram</h4><a href="https://instagram.com/westongrillco" target="_blank">@westongrillco</a></div>
-          <div class="contact-item"><h4>Service Area</h4><p>Weston, CT &amp; surrounding towns</p></div>
-          <div style="margin-top:8px"><button class="btn-primary" onclick="goPage('book')">Make an appointment</button></div>
-        </div>
-        <div class="contact-pricing">
-          <div class="section-tag" style="color:var(--orange)">Pricing</div>
-          <ul class="price-list" style="margin-bottom:0">
-            <li style="border-color:rgba(255,255,255,0.1)"><span style="color:rgba(255,255,255,0.5)">Standard grill</span><span style="color:var(--white)">$120</span></li>
-            <li style="border-color:rgba(255,255,255,0.1)"><span style="color:rgba(255,255,255,0.5)">Specialty (smoker, built-in, large)</span><span style="color:var(--white)">Send a pic to get a quote</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-logo">Weston <em>Grill</em> Co</div>
-      <div class="footer-links"><a href="tel:2033137538">(203) 313-7538</a></div>
+      <div class="footer-links"><a href="sms:2033137538">Text (203) 313-7538</a></div>
     </div>
   </footer>
 </div>
@@ -549,17 +539,18 @@ var allSlots = [];
 
 // ── NAVIGATION ───────────────────────────────────────
 function goPage(id) {
+  var section = null;
+  if (id === 'book' || id === 'contact') { section = 'book'; id = 'home'; }
+  var target = document.getElementById('page-' + id);
+  var changed = !target.classList.contains('active');
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
-  document.querySelectorAll('.nav-links a').forEach(function(a){ a.classList.remove('active'); });
-  document.getElementById('page-' + id).classList.add('active');
-  var n = document.getElementById('nav-' + id);
-  if (n) n.classList.add('active');
-  window.scrollTo(0, 0);
-  if (id === 'book') renderSlotPicker();
+  target.classList.add('active');
+  if (section) document.getElementById(section).scrollIntoView();
+  else if (changed) window.scrollTo(0, 0);
   if (id === 'tracker') { loadBookings(); loadSlots(); }
 }
 
-function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('open'); }
+
 function switchTab(tab, el) {
   document.querySelectorAll('.t-tab').forEach(function(b){ b.classList.remove('active'); });
   document.querySelectorAll('.t-panel').forEach(function(p){ p.classList.remove('active'); });
@@ -632,7 +623,7 @@ async function renderSlotPicker() {
   var res = await sb.from('slots').select('*').eq('booked', false).order('date').order('time');
   if (res.error || !res.data.length) {
     selectedSlotId = null;
-    el.innerHTML = '<div class="no-slots-notice">No open slots right now — check back soon or <a href="#" onclick="goPage(\'contact\');return false;" style="color:var(--navy);font-weight:700">contact us</a> directly.</div>';
+    showWaitlist(el);
     return;
   }
   
@@ -646,10 +637,13 @@ async function renderSlotPicker() {
   
   if (!futureSlots.length) {
     selectedSlotId = null;
-    el.innerHTML = '<div class="no-slots-notice">No open slots right now — check back soon or <a href="#" onclick="goPage(\'contact\');return false;" style="color:var(--navy);font-weight:700">contact us</a> directly.</div>';
+    showWaitlist(el);
     return;
   }
   
+  document.getElementById('slot-section').style.display = '';
+  document.getElementById('booking-form').style.display = '';
+  document.getElementById('waitlist-form').style.display = 'none';
   el.innerHTML = '<div class="slot-grid">' + futureSlots.map(function(s){
     var sel = (selectedSlotId === s.id);
     return '<button class="slot-btn'+(sel?' selected':'')+'" onclick="selectSlot('+s.id+')">'
@@ -657,6 +651,40 @@ async function renderSlotPicker() {
       +'<span class="slot-time-lbl">'+fmtTime(s.time)+'</span>'
       +'</button>';
   }).join('') + '</div>';
+}
+
+function showWaitlist(el) {
+  el.innerHTML = '';
+  document.getElementById('slot-section').style.display = 'none';
+  document.getElementById('booking-form').style.display = 'none';
+  document.getElementById('waitlist-form').style.display = '';
+}
+
+// ── SPRING LIST (public, shown when no open times) ───
+// Sent through the same Formspree form as bookings, so it lands in the same inbox.
+async function submitWaitlist() {
+  var name  = document.getElementById('w-name').value.trim();
+  var phone = document.getElementById('w-phone').value.trim();
+  var addr  = document.getElementById('w-addr').value.trim();
+  var notes = document.getElementById('w-notes').value.trim();
+  if (!name || !phone) { alert('Please add your name and phone number.'); return; }
+  var btn = document.getElementById('w-submit');
+  var ok = document.getElementById('w-success'), err = document.getElementById('w-error');
+  ok.style.display = 'none'; err.style.display = 'none';
+  btn.disabled = true; btn.textContent = 'Sending...';
+  try {
+    var r = await fetch('https://formspree.io/f/xeeprljo', {
+      method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({ request:'Spring list', name:name, phone:phone, address:addr, notes:notes, _subject:'Spring list - ' + name })
+    });
+    if (!r.ok) throw new Error('Formspree ' + r.status);
+    ['w-name','w-phone','w-addr','w-notes'].forEach(function(id){ document.getElementById(id).value=''; });
+    ok.style.display = 'block';
+    if (typeof gtag === 'function') gtag('event', 'waitlist_signup');
+  } catch (e) {
+    err.style.display = 'block';
+  }
+  btn.disabled = false; btn.textContent = 'Join the spring list';
 }
 
 function selectSlot(id) { selectedSlotId = id; renderSlotPicker(); }
@@ -668,7 +696,16 @@ async function submitBooking() {
   var phone = document.getElementById('f-phone').value.trim();
   var email = document.getElementById('f-email').value.trim();
   var addr  = document.getElementById('f-addr').value.trim();
-  if (!name||!phone||!email||!addr) { alert('Please fill in all fields.'); return; }
+  var grill = document.getElementById('f-grill').value.trim();
+  if (!name||!phone||!addr||!email) { alert('Please fill in your name, phone, address and email.'); return; }
+  var btn = document.getElementById('f-submit');
+  document.getElementById('book-error').style.display = 'none';
+  btn.disabled = true; btn.textContent = 'Sending...';
+  try { await doBooking(name, phone, email, addr, grill); }
+  finally { btn.disabled = false; btn.textContent = 'Request appointment'; }
+}
+
+async function doBooking(name, phone, email, addr, grill) {
 
   // Book the slot in one step (the database checks it's still open)
   var picked = allPublicSlots.find(function(x){ return x.id === selectedSlotId; });
@@ -691,11 +728,12 @@ async function submitBooking() {
   // Formspree notification
   fetch('https://formspree.io/f/xeeprljo', {
     method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body: JSON.stringify({ name:name, phone:phone, email:email, address:addr, slot:label, _replyto:email })
+    body: JSON.stringify(Object.assign({ name:name, phone:phone, email:email, address:addr, grill:grill, slot:label }, email ? { _replyto:email } : {}))
   });
 
   selectedSlotId = null;
-  ['f-name','f-phone','f-email','f-addr'].forEach(function(id){ document.getElementById(id).value=''; });
+  if (typeof gtag === 'function') gtag('event', 'booking_request');
+  ['f-name','f-phone','f-email','f-addr','f-grill'].forEach(function(id){ document.getElementById(id).value=''; });
   renderSlotPicker();
   var b = document.getElementById('success-banner');
   b.style.display = 'block';
