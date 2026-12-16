@@ -157,6 +157,9 @@ nav { background: var(--navy); padding: 0 32px; display: flex; align-items: cent
 .slot-add-group label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-soft); }
 .slot-add-row input { padding: 10px 14px; border: 2px solid var(--cream-dark); border-radius: 0; font-family: 'Lato', sans-serif; font-size: 13px; color: var(--text); background: var(--white); outline: none; width: 100%; }
 .slot-add-row input:focus { border-color: var(--navy); }
+.slot-add-row select { padding: 10px 14px; border: 2px solid var(--cream-dark); border-radius: 0; font-family: 'Lato', sans-serif; font-size: 13px; color: var(--text); background: var(--white); outline: none; width: 100%; }
+.text-book { background: var(--white); border: 2px solid var(--cream-dark); padding: 16px 18px 0; margin-bottom: 20px; }
+.text-book-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
 .slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
 .slot-card { background: var(--white); border: 2px solid var(--cream-dark); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
 .slot-card.is-booked { opacity: 0.55; background: var(--cream-dark); }
@@ -486,6 +489,16 @@ footer { background: var(--navy); padding: 40px 32px; }
         <button class="t-tab" onclick="switchTab('slots',this)">Manage Slots</button>
       </div>
       <div id="panel-bookings" class="t-panel active">
+        <div class="text-book">
+          <div class="text-book-title">Got a booking by text? Log it here so the slot comes off the website.</div>
+          <div class="slot-add-row">
+            <div class="slot-add-group"><label>Name</label><input type="text" id="tb-name" /></div>
+            <div class="slot-add-group" style="max-width:170px"><label>Phone</label><input type="tel" id="tb-phone" /></div>
+            <div class="slot-add-group"><label>Address</label><input type="text" id="tb-addr" /></div>
+            <div class="slot-add-group"><label>Slot</label><select id="tb-slot"></select></div>
+            <button class="btn-primary" onclick="addTextBooking()" style="align-self:flex-end;white-space:nowrap;padding:10px 20px;font-size:12px;border-radius:0">+ Add booking</button>
+          </div>
+        </div>
         <div class="t-top">
           <div class="t-filters">
             <button class="t-filter active" onclick="setFilter('all',this)">All</button>
@@ -716,7 +729,7 @@ function setFilter(f, el) {
 async function loadSlots() {
   var res = await sb.from('slots').select('*').order('date').order('time');
   allSlots = res.data || [];
-  renderSlotsGrid();
+  renderSlotsGrid(); renderTextBookSlots();
   renderStats();
 }
 
@@ -731,6 +744,7 @@ async function addSlot() {
   if (res.error) { alert('Error adding slot. Please try again.'); return; }
   allSlots.push(newSlot);
   allSlots.sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
+  renderTextBookSlots();
   document.getElementById('sl-date').value='';
   document.getElementById('sl-time').value='';
   renderSlotsGrid(); renderStats();
@@ -742,6 +756,7 @@ async function deleteSlot(id) {
   if (!confirm(msg)) return;
   await sb.from('slots').delete().eq('id', id);
   allSlots = allSlots.filter(function(x){ return x.id!==id; });
+  renderTextBookSlots();
   renderSlotsGrid(); renderStats();
 }
 
@@ -760,6 +775,38 @@ function renderSlotsGrid() {
       +'</div>'
     +'</div>';
   }).join('');
+}
+
+// ── TEXT BOOKINGS (team) ─────────────────────────────
+function renderTextBookSlots() {
+  var el = document.getElementById('tb-slot'); if (!el) return;
+  var now = new Date();
+  var open = allSlots.filter(function(s){ return !s.booked && new Date(s.date+'T'+s.time) > now; });
+  el.innerHTML = open.length
+    ? open.map(function(s){ return '<option value="'+s.id+'">'+esc(fmtSlot(s))+'</option>'; }).join('')
+    : '<option value="">No open slots, add one first</option>';
+}
+
+async function addTextBooking() {
+  var name = document.getElementById('tb-name').value.trim();
+  var phone = document.getElementById('tb-phone').value.trim();
+  var addr = document.getElementById('tb-addr').value.trim();
+  var slotId = Number(document.getElementById('tb-slot').value);
+  if (!name || !phone || !addr) { alert('Please fill in name, phone and address.'); return; }
+  if (!slotId) { alert('Add an open slot for this time first (Manage Slots).'); return; }
+  // Claim the slot only if it is still open, so a website booking can't collide with it
+  var up = await sb.from('slots').update({ booked: true }).eq('id', slotId).eq('booked', false).select();
+  if (up.error || !up.data || !up.data.length) { alert('That slot was just taken. Pick another.'); await loadSlots(); return; }
+  var s = up.data[0];
+  var bk = { id: Date.now(), name: name, phone: phone, email: '', addr: addr, slot_id: s.id,
+             slot_label: fmtSlot(s) + ' (text)', date: s.date, time: s.time, status: 'upcoming' };
+  var ins = await sb.from('bookings').insert([bk]);
+  if (ins.error) {
+    await sb.from('slots').update({ booked: false }).eq('id', s.id);
+    alert('Could not save the booking. Please try again.'); await loadSlots(); return;
+  }
+  ['tb-name','tb-phone','tb-addr'].forEach(function(id){ document.getElementById(id).value=''; });
+  await loadBookings(); await loadSlots();
 }
 
 function renderStats() {
