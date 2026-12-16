@@ -458,7 +458,22 @@ footer { background: var(--navy); padding: 40px 32px; }
       <div class="form-group"><label>Email</label><input type="email" id="l-email" placeholder="you@email.com" /></div>
       <div class="form-group"><label>Password</label><input type="password" id="l-password" placeholder="••••••••" /></div>
       <button class="btn-primary" onclick="doLogin()" style="width:100%">Sign in</button>
+      <p style="margin-top:16px;font-size:13px;text-align:center"><a href="#" onclick="sendReset();return false;" style="color:var(--navy);font-weight:700">Forgot password?</a></p>
+      <div class="success-msg" id="reset-sent">If that email has a team account, a reset link is on its way. Open it on this device.</div>
       <p style="margin-top:16px;font-size:13px;color:var(--text-soft);text-align:center"><a href="#" onclick="goPage('home');return false;" style="color:var(--navy)">← Back to site</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- SET NEW PASSWORD (opened from the reset email) -->
+<div id="page-newpass" class="page">
+  <div style="background:var(--cream);min-height:100vh">
+    <div class="login-wrap">
+      <h2>Set a New Password</h2>
+      <div class="login-error" id="newpass-error">Something went wrong. Try the reset link again.</div>
+      <div class="form-group"><label for="np-1">New password</label><input type="password" id="np-1" autocomplete="new-password" /></div>
+      <div class="form-group"><label for="np-2">Type it again</label><input type="password" id="np-2" autocomplete="new-password" /></div>
+      <button class="btn-primary" onclick="saveNewPassword()" style="width:100%">Save password</button>
     </div>
   </div>
 </div>
@@ -562,6 +577,34 @@ async function doLogin() {
   if (res.error) { err.style.display = 'block'; return; }
   goPage('tracker');
 }
+
+// Forgot password: email a reset link, then let the user pick a new password
+async function sendReset() {
+  var email = document.getElementById('l-email').value.trim();
+  var err = document.getElementById('login-error');
+  var ok = document.getElementById('reset-sent');
+  err.style.display = 'none'; ok.style.display = 'none';
+  if (!email) { err.textContent = 'Type your email above first, then tap Forgot password.'; err.style.display = 'block'; return; }
+  var res = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/' });
+  if (res.error) { err.textContent = 'Could not send the reset email. Try again in a minute.'; err.style.display = 'block'; return; }
+  ok.style.display = 'block';
+}
+
+async function saveNewPassword() {
+  var p1 = document.getElementById('np-1').value;
+  var p2 = document.getElementById('np-2').value;
+  var err = document.getElementById('newpass-error');
+  err.style.display = 'none';
+  if (p1.length < 8) { err.textContent = 'Use at least 8 characters.'; err.style.display = 'block'; return; }
+  if (p1 !== p2) { err.textContent = 'The two passwords don\'t match.'; err.style.display = 'block'; return; }
+  var res = await sb.auth.updateUser({ password: p1 });
+  if (res.error) { err.textContent = 'Something went wrong. Try the reset link again.'; err.style.display = 'block'; return; }
+  goPage('tracker');
+}
+
+sb.auth.onAuthStateChange(function(event) {
+  if (event === 'PASSWORD_RECOVERY') goPage('newpass');
+});
 
 async function doSignOut() {
   await sb.auth.signOut();
