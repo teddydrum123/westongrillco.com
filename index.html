@@ -426,7 +426,7 @@ footer { background: var(--navy); padding: 40px 32px; }
       <p style="font-size:15px;color:var(--text-mid);line-height:1.7;margin-bottom:16px">This website uses Google Analytics to track visitor behavior and approximate location data based on IP addresses. This helps us understand where our customers are coming from and improve our site. Your location is approximate (city-level) and never precise.</p>
       
       <h3 style="font-family:'Archivo';font-weight:800;font-size:18px;color:var(--navy);margin-top:32px;margin-bottom:12px">Booking Information</h3>
-      <p style="font-size:15px;color:var(--text-mid);line-height:1.7;margin-bottom:16px">When you book an appointment, we collect your name, phone, email, and address. This information is stored securely in our database and used to confirm your booking and communicate with you about your appointment. We also send a copy to Formspree for email confirmation.</p>
+      <p style="font-size:15px;color:var(--text-mid);line-height:1.7;margin-bottom:16px">When you book an appointment, we collect your name, phone, email, and address. This information is stored securely in our database and used to confirm your booking and communicate with you about your appointment. We also get an email alert with these details so we can confirm your time.</p>
       
       <h3 style="font-family:'Archivo';font-weight:800;font-size:18px;color:var(--navy);margin-top:32px;margin-bottom:12px">Payment Information</h3>
       <p style="font-size:15px;color:var(--text-mid);line-height:1.7;margin-bottom:16px">We do not handle payment directly. All payments are made through Venmo (@Aimee-Drummey). We never see or store your payment or financial information.</p>
@@ -693,7 +693,7 @@ async function doBooking(name, phone, email, addr, grill) {
   var label = picked ? fmtSlot(picked) : '';
   var bRes = await sb.rpc('book_slot', {
     p_slot_id: selectedSlotId, p_name: name, p_phone: phone,
-    p_email: email, p_addr: addr, p_slot_label: label
+    p_email: email, p_addr: addr, p_slot_label: label, p_grill: grill || null
   });
 
   if (bRes.error) {
@@ -705,12 +705,6 @@ async function doBooking(name, phone, email, addr, grill) {
     return;
   }
   if (!label) label = fmtSlot(bRes.data);
-
-  // Formspree notification
-  fetch('https://formspree.io/f/xeeprljo', {
-    method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body: JSON.stringify(Object.assign({ name:name, phone:phone, email:email, address:addr, grill:grill, slot:label }, email ? { _replyto:email } : {}))
-  });
 
   selectedSlotId = null;
   if (typeof gtag === 'function') gtag('event', 'booking_request');
