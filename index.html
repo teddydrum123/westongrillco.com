@@ -373,6 +373,7 @@ footer { background: var(--navy); padding: 40px 32px; }
           <span class="w-label">Open times</span>
           <div id="slot-picker"><div class="slots-loading">Loading open times...</div></div>
         </div>
+        <div class="success-msg" id="success-banner" role="status" style="margin-top:0;margin-bottom:16px">Request sent. We'll text you to confirm your time.</div>
         <div id="booking-form">
           <label class="w-field"><span>Name</span><input type="text" id="f-name" autocomplete="name" /></label>
           <label class="w-field"><span>Phone</span><input type="tel" id="f-phone" autocomplete="tel" /></label>
@@ -380,7 +381,6 @@ footer { background: var(--navy); padding: 40px 32px; }
           <label class="w-field"><span>Email</span><input type="email" id="f-email" autocomplete="email" /></label>
           <label class="w-field"><span>Grill type <em>(optional)</em></span><input type="text" id="f-grill" placeholder="e.g. Weber gas grill" /></label>
           <button class="w-btn w-btn-lg w-full" id="f-submit" onclick="submitBooking()">Request appointment</button>
-          <div class="success-msg" id="success-banner">Request sent. We'll text you to confirm your time.</div>
           <div class="error-msg" id="book-error">Something went wrong. Please try again or text us at (203) 313-7538.</div>
         </div>
         <!-- Shown when there are no open times -->
@@ -718,7 +718,7 @@ async function doBooking(name, phone, email, addr, grill) {
   renderSlotPicker();
   var b = document.getElementById('success-banner');
   b.style.display = 'block';
-  setTimeout(function(){ b.style.display='none'; }, 6000);
+  b.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
 // ── LOAD BOOKINGS (team) ─────────────────────────────
